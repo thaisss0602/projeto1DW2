@@ -15,31 +15,49 @@ function App() {
     <div className="painel-container">
       <h1 className="titulo-painel">Painel de Administração</h1>
 
-      <div className="grid-usuarios">
+      <div className="grid-usuarios"> 
 
-            <div className="user-card" key = {usuario.id}>
-             
-          <h2 className=
-          {usuario.nivel === 'Admin' ? (
-            "user-nome user-nome admin"
-          ):(
-            "user-nome user nome comum"
-          )}
-        >{usuario.nome}</h2>
-        <p className='user-nivel'>{usuario.nivel}</p>
-        <div className="status-badge"></div>
-          {usuario.online ? (
-            "🟢 Online"
-          ):(
-            "🔴 Offline"
-          )}
-          ))}
 
+            {
+              usuarios.map(item => (
+                <div className='user-card'>
+                  <h2 className={item.nome == "Admin" ? "user-nome-admin" : "user-nome-comum"}></h2>
+                  <p className='user-nivel'>{item.nivel}</p>
+                  <div className='status-badge'>{item.online ? "🟢 Online" : "🔴 Offline"}</div>
+                </div>
+              ))
+            }
+
+            {/* <div className="user-card">
+            <div className='user-nome'>Alice Fonseca</div>
+            <p className='user-nivel'>Admin</p>
+            <div className='status-badge'>🟢 Online</div>
+            </div>
+
+            <div className="user-card">
+            <div className='user-nome'>Bruno Costa</div>
+            <p className='user-nivel'>Usuário</p>
+            <div className='status-badge'>🔴 Offline</div>
+            </div>
+
+             <div className="user-card">
+            <div className='user-nome'>Carla Mendes</div>
+            <p className='user-nivel'>Usuário</p>
+            <div className='status-badge'>🟢 Online</div>
+            </div>
+
+            <div className="user-card">
+            <div className='user-nome'>Diego Souza</div>
+            <p className='user-nivel'>Admin</p>
+            <div className='status-badge'>🔴 Offline</div>
+            </div> */}
+            
+       
+    
 
        
-        <p className="user-nivel">{usuario.nivel}</p>
+
         
-      </div>
       
            </div>
     </div>
